@@ -1,0 +1,105 @@
+:root{
+  --soil:#241d17;
+  --soil-2:#2e261e;
+  --bark:#4a3d30;
+  --moss:#5d7a3e;
+  --leaf:#b4cf7a;
+  --stone:#e3e6da;
+  --muted:#a9ad9c;
+  --sq-light:#c9d6b0;
+  --sq-dark:#6b8548;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--soil);color:var(--stone);
+  font:400 1.0625rem/1.65 "Figtree",system-ui,sans-serif;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+
+.top{
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:1120px;margin:0 auto;padding:1.4rem 1.5rem;
+}
+.brand{font-weight:800;font-size:1.35rem;text-decoration:none}
+.brand span{color:var(--leaf)}
+.top nav{display:flex;align-items:center;gap:1.6rem;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted);transition:color .15s}
+.top nav a:hover{color:var(--stone)}
+.top nav .pill{color:var(--soil);background:var(--leaf);padding:.5rem 1.1rem;border-radius:999px;font-weight:600}
+.top nav .pill:hover{color:var(--soil);background:#c7dd93}
+
+main{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+
+.hero{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;
+  padding:3.5rem 0 5rem;
+}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.04;font-weight:800;max-width:14ch}
+.hero p{margin-top:1.4rem;max-width:46ch;color:#cfd3c3}
+.actions{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:600;
+  padding:.8rem 1.4rem;border-radius:8px;border:1.5px solid var(--bark);
+  transition:background .15s,border-color .15s;
+}
+.btn:hover{border-color:var(--moss);background:var(--soil-2)}
+.btn.main{background:var(--moss);border-color:var(--moss);color:#fff}
+.btn.main:hover{background:#6c8d49;border-color:#6c8d49}
+
+.board-wrap{justify-self:end;width:100%;max-width:470px}
+.board{
+  display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;
+  border-radius:6px;overflow:hidden;
+  box-shadow:0 0 0 6px var(--bark),0 24px 50px rgba(0,0,0,.45);
+}
+.sq{display:grid;place-items:center;font-size:clamp(1.5rem,5.4vw,2.9rem);line-height:1;user-select:none}
+.sq.l{background:var(--sq-light)}
+.sq.d{background:var(--sq-dark)}
+.sq.hit.l{background:#e1e48a}
+.sq.hit.d{background:#a9b84d}
+.p{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif}
+.p.w{color:#fbfaf0;text-shadow:0 0 1px #000,0 0 1px #000,0 1px 1px #000,0 -1px 1px #000,1px 0 1px #000,-1px 0 1px #000}
+.p.b{color:#1d1813}
+.caption{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem;font-size:.95rem;color:var(--muted)}
+.caption button{
+  font:inherit;color:var(--stone);background:none;border:1.5px solid var(--bark);
+  border-radius:6px;padding:.25rem .8rem;cursor:pointer;
+}
+.caption button:hover{border-color:var(--moss)}
+
+section h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;line-height:1.15}
+
+.what,.play{padding:4.5rem 0;border-top:1px solid var(--bark)}
+.what{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem}
+dl{display:grid;gap:1.8rem}
+dt{font:700 1.2rem "Bricolage Grotesque",sans-serif}
+dd{color:#c3c7b6;max-width:52ch;margin-top:.15rem}
+
+.play h2{margin-bottom:2rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.two h3{font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+.two p{color:#c3c7b6;max-width:44ch}
+.textlink{display:inline-block;margin-top:.9rem;color:var(--leaf);font-weight:500;overflow-wrap:anywhere}
+.textlink:hover{color:#d3e6a8}
+
+.join{padding:5rem 0 6rem;border-top:1px solid var(--bark)}
+.join h2{font-size:clamp(2rem,4vw,3rem);font-weight:800}
+.join p{margin:.8rem 0 1.8rem;color:#c3c7b6}
+
+footer{
+  max-width:1120px;margin:0 auto;padding:1.6rem 1.5rem 2.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  border-top:1px solid var(--bark);color:var(--muted);font-size:.9rem;
+}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding-top:1.5rem}
+  .board-wrap{justify-self:center}
+  .what,.two{grid-template-columns:1fr;gap:1.8rem}
+  .top nav a:not(.pill){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
